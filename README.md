@@ -1,0 +1,2 @@
+# GamesList extension for Stagen
+
