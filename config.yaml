@@ -1,2 +1,13 @@
 ---
-__nothing: ~
+name: gameslist
+title: Games List
+author:
+  name: Denis Vidog
+  email: github@doubleds.ru
+  website: https://den4k.space
+imports:
+  imports:
+    - name: gameslist
+extras:
+  css:
+    - url: /css/gameslist.css

@@ -1,0 +1,52 @@
+{{- define "macro:GamesListTable" }}
+    {{- $db := .db }}
+    <div class="gameslist">
+        <div class="items">
+            {{- range $db }}
+                {{- $item := . }}
+                <div class="item">
+                    <a href="{{ $item.url }}" target="_blank">
+                        <img src="{{ $item.image }}" alt="{{ $item.title }}"/>
+                    </a>
+                    <div class="info">
+                        <div class="info-title">
+                            <a id="game-{{ $item.id }}" href="#game-{{ $item.id }}">
+                                #
+                            </a>
+                            <a href="{{ $item.url }}" target="_blank">
+                                {{ $item.title }}
+                            </a>
+                        </div>
+                        <div class="info-year">
+                            {{ $item.year }}
+                        </div>
+                        {{- if $item.genres }}
+                            <div class="info-genres">
+                                <ul>
+                                    {{- range $item.genres }}
+                                        <li>{{ . }}</li>
+                                    {{ end -}}
+                                </ul>
+                            </div>
+                        {{ end -}}
+                        {{- if $item.rating }}
+                            <div class="info-rating" title="{{ $item.rating }} из 5">
+                                {{- if eq $item.rating 1 }}
+                                💩⚪⚪⚪⚪
+                                {{- else if eq $item.rating 2 }}
+                                🔴🔴⚪⚪⚪
+                                {{- else if eq $item.rating 3 }}
+                                🟡🟡🟡⚪⚪
+                                {{- else if eq $item.rating 4 }}
+                                🟢🟢🟢🟢⚪
+                                {{- else if eq $item.rating 5 }}
+                                🟢🟢🟢🟢🟢
+                                {{ end -}}
+                            </div>
+                        {{ end -}}
+                    </div>
+                </div>
+            {{ end -}}
+        </div>
+    </div>
+{{ end -}}
